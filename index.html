@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medya Haber | Türkiye'nin Dijital Haber Merkezi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #eef2f7;
+            --bg-surface: #ffffff;
+            --bg-subtle: #eef0f4;
+            --text-primary: #111318;
+            --text-secondary: #4b5262;
+            --text-muted: #767f92;
+            --border-light: #e2e6ee;
+            --brand-navy: #0f1c2e;
+            --brand-crimson: #c8102e;
+            --brand-gold: #c59b27;
+            --paper-bg: #f3efe4;
+            --paper-card: #faf7ef;
+            --paper-ink: #1b1916;
+            --paper-border: #2c2823;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e9eef5;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(15, 28, 46, 0.08) 0px, transparent 52%),
+                radial-gradient(at 100% 0%, rgba(200, 16, 46, 0.06) 0px, transparent 48%),
+                radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.07) 0px, transparent 58%),
+                linear-gradient(180deg, #f3f6fb 0%, #e4ebf5 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Market & Weather Strip */
+        .top-utility-bar {
+            background: linear-gradient(90deg, #0b1524 0%, #0f1c2e 60%, #16263d 100%);
+            color: #f1f5f9;
+            font-size: 0.78rem;
+            padding: 8px 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .utility-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .market-tickers {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            white-space: nowrap;
+        }
+        .market-tickers::-webkit-scrollbar { display: none; }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #cbd5e1;
+            background: rgba(255,255,255,0.04);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+        .ticker-item strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .ticker-up { color: #34d399; font-size: 0.7rem; }
+
+        .utility-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .weather-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.4);
+            padding: 5px 14px;
+            border-radius: 24px;
+        }
+
+        .weather-box #weather-icon {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .weather-box #weather-temp {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: #fde047;
+            letter-spacing: 0.3px;
+        }
+
+        .weather-box select {
+            background: rgba(15, 23, 42, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            padding: 2px 8px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            outline: none;
+        }
+        .weather-box select option {
+            background: var(--brand-navy);
+            color: #fff;
+        }
+
+        /* Main Header & Custom Brand Logo */
+        .site-header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(15, 28, 46, 0.05);
+        }
+
+        .header-main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.85rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-date-meta {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+        .header-date-meta strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .brand-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .brand-wordmark {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            line-height: 1;
+            color: var(--brand-navy);
+        }
+        .brand-name span {
+            color: var(--brand-crimson);
+        }
+
+        .brand-tagline {
+            font-size: 0.66rem;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .live-bulletin-cta {
+            background: linear-gradient(135deg, #c8102e 0%, #9b0b22 100%);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(200, 16, 46, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            white-space: nowrap;
+        }
+        .live-bulletin-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(200, 16, 46, 0.35);
+        }
+
+        .live-pulse {
+            width: 8px;
+            height: 8px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: pulseDot 1.3s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.8); }
+        }
+
+        @media (max-width: 768px) {
+            .header-date-meta { display: none; }
+            .header-main { padding: 0.7rem 0.85rem; }
+            .live-bulletin-cta { padding: 8px 12px; font-size: 0.74rem; }
+        }
+
+        /* Hidden Editorial & Source Manager (5 taps on logo) */
+        .hidden-editor-panel {
+            display: none;
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #f8fafc;
+            border-top: 1px solid var(--border-light);
+            padding: 0.9rem 1rem;
+        }
+        .hidden-editor-panel.visible { display: block; }
+        .editor-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .editor-row:last-child { margin-bottom: 0; }
+        .editor-row input {
+            flex: 1;
+            min-width: 220px;
+            padding: 7px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 0.84rem;
+        }
+        .editor-row button {
+            background: var(--brand-navy);
+            color: #fff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Category Navigation */
+        .nav-bar {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+        }
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-inner::-webkit-scrollbar { display: none; }
+
+        .nav-inner button {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            padding: 0.7rem 0.95rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .nav-inner button:hover {
+            color: var(--brand-navy);
+        }
+        .nav-inner button.active {
+            color: var(--brand-crimson);
+            border-bottom-color: var(--brand-crimson);
+        }
+
+        /* Breaking News Ticker Bar */
+        .breaking-strip {
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid var(--border-light);
+            padding: 8px 1rem;
+        }
+        .breaking-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .breaking-tag {
+            background: var(--brand-crimson);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 3px 9px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+        .breaking-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .breaking-link:hover { color: var(--brand-crimson); }
+
+        /* Live TV Channels Section */
+        .live-tv-hub {
+            background: #0b111e;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 12px 32px rgba(11, 17, 30, 0.22);
+        }
+        .live-tv-topbar {
+            background: linear-gradient(90deg, #0f1c2e 0%, #1e293b 100%);
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #334155;
+        }
+        .live-tv-title {
+            color: #ffffff;
+            font-size: 1.02rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .channel-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 0.85rem 1.25rem;
+            background: #111827;
+            border-bottom: 1px solid #1e293b;
+        }
+        .channel-btn {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+        .channel-btn:hover {
+            background: #334155;
+            color: #fff;
+        }
+        .channel-btn.active {
+            background: #c8102e;
+            border-color: #c8102e;
+            color: #ffffff;
+        }
+        .live-tv-stage {
+            position: relative;
+            background: #000000;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 490px;
+        }
+        .live-tv-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+        .live-tv-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Main Portal Layout */
+        .portal-container {
+            max-width: 1280px;
+            margin: 1.4rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Live TV News Studio (Independent Broadcast) */
+        .tv-studio-wrapper {
+            display: none;
+            background: #0b111e;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 45px rgba(11, 17, 30, 0.35);
+            border: 1px solid #1e293b;
+        }
+        .tv-studio-wrapper.active { display: block; }
+
+        .tv-studio-header {
+            background: linear-gradient(90deg, #9b0b22 0%, #c8102e 50%, #0f1c2e 100%);
+            color: #fff;
+            padding: 9px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .tv-studio-body {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 0;
+        }
+        @media (max-width: 900px) {
+            .tv-studio-body { grid-template-columns: 1fr; }
+        }
+
+        /* Realistic Newsroom & Female Anchor Video Stage */
+        .studio-screen {
+            position: relative;
+            background: #060911;
+            min-height: 310px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .studio-bg-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.42;
+            filter: contrast(1.1) saturate(1.15);
+        }
+
+        .studio-newsroom-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 35% 40%, rgba(15, 28, 46, 0.15) 0%, rgba(6, 9, 17, 0.82) 100%);
+        }
+
+        .anchor-stage {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .anchor-portrait-box {
+            position: relative;
+            width: 195px;
+            height: 245px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.22);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            flex-shrink: 0;
+            background: #131c2e;
+        }
+        .anchor-portrait-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.4s ease;
+        }
+        .anchor-portrait-box.speaking img {
+            animation: anchorBreathing 3.2s infinite ease-in-out;
+        }
+        @keyframes anchorBreathing {
+            0%, 100% { transform: scale(1.01) translateY(0); }
+            50% { transform: scale(1.04) translateY(-2px); }
+        }
+
+        .voice-wave {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 16px;
+            background: rgba(200, 16, 46, 0.9);
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+        .voice-wave span {
+            width: 2.5px;
+            height: 4px;
+            background: #fff;
+            border-radius: 2px;
+        }
+        .anchor-portrait-box.speaking .voice-wave span {
+            animation: eqBar 0.55s infinite alternate;
+        }
+        .anchor-portrait-box.speaking .voice-wave span:nth-child(2) { animation-delay: 0.15s; }
+        .anchor-portrait-box.speaking .voice-wave span:nth-child(3) { animation-delay: 0.3s; }
+        .anchor-portrait-box.speaking .voice-wave span:nth-child(4) { animation-delay: 0.1s; }
+        @keyframes eqBar { from { height: 3px; } to { height: 11px; } }
+
+        .studio-broll-card {
+            flex: 1;
+            height: 210px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.18);
+            position: relative;
+            background: #0f172a;
+        }
+        .studio-broll-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kenBurns 14s infinite alternate ease-in-out;
+        }
+        @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.09); } }
+
+        .lower-third-banner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 4;
+            background: linear-gradient(90deg, #c8102e 0%, #9b0b22 28%, rgba(15, 28, 46, 0.96) 28.5%);
+            color: #fff;
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-top: 2px solid #f59e0b;
+            font-size: 0.76rem;
+        }
+        .lower-third-anchor {
+            font-weight: 800;
+            white-space: nowrap;
+            letter-spacing: 0.4px;
+        }
+        .lower-third-topic {
+            font-weight: 600;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 560px) {
+            .anchor-stage { flex-direction: column; align-items: center; padding-bottom: 42px; }
+            .anchor-portrait-box { width: 150px; height: 175px; }
+            .studio-broll-card { width: 100%; height: 145px; }
+        }
+
+        .studio-prompter-side {
+            padding: 1.4rem;
+            background: #111827;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 1px solid #1e293b;
+        }
+
+        .bulletin-badge {
+            display: inline-block;
+            background: rgba(200, 16, 46, 0.18);
+            color: #fda4af;
+            border: 1px solid rgba(200, 16, 46, 0.4);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 0.7rem;
+        }
+
+        .studio-prompter-side h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.32rem;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+        }
+
+        .studio-prompter-side p {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #cbd5e1;
+            margin-bottom: 1.2rem;
+        }
+
+        .studio-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .studio-btn-group button {
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            padding: 7px 13px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .studio-btn-group button:hover {
+            background: #334155;
+        }
+
+        /* Hero Section (Main Headline + Side Headlines) */
+        .hero-showcase {
+            display: grid;
+            grid-template-columns: 1.65fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 960px) {
+            .hero-showcase { grid-template-columns: 1fr; }
+        }
+
+        .hero-main-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0f172a;
+            min-height: 410px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(15, 28, 46, 0.12);
+        }
+        .hero-main-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .hero-main-card:hover img { transform: scale(1.03); }
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 17, 30, 0.96) 0%, rgba(11, 17, 30, 0.55) 55%, rgba(11, 17, 30, 0.05) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 1.6rem;
+            color: #ffffff;
+        }
+        .badge-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.65rem;
+        }
+        .cat-pill {
+            background: var(--brand-crimson);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .video-pill {
+            background: rgba(15, 28, 46, 0.85);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+            font-weight: 800;
+            line-height: 1.22;
+            margin-bottom: 0.55rem;
+        }
+        .hero-excerpt {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .side-story-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.85rem;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(15, 28, 46, 0.04);
+            transition: box-shadow 0.15s, transform 0.15s;
+        }
+        .side-story-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 28, 46, 0.08);
+        }
+        .side-thumb {
+            width: 112px;
+            height: 84px;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            background: #e2e8f0;
+        }
+        .side-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .mini-play {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 24px;
+            height: 24px;
+            background: var(--brand-crimson);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+        }
+        .side-info h3 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.32;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .side-meta {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Editorial Section Blocks */
+        .portal-section {
+            margin-bottom: 2.2rem;
+        }
+        .section-heading-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--brand-navy);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.15rem;
+        }
+        .section-heading-bar h2 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--brand-navy);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-accent-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--brand-crimson);
+            border-radius: 2px;
+            display: inline-block;
+        }
+        .section-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .portal-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(15, 28, 46, 0.04);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .portal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(15, 28, 46, 0.1);
+        }
+
+        .portal-card-media {
+            position: relative;
+            height: 185px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .portal-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .portal-card:hover .portal-card-media img {
+            transform: scale(1.04);
+        }
+
+        .card-cat-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(15, 28, 46, 0.88);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .card-video-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--brand-crimson);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .portal-card-body {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .portal-card-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .portal-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 0.9rem;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .portal-card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .read-more-cta {
+            color: var(--brand-crimson);
+            font-weight: 700;
+        }
+
+        /* VINTAGE NEWSPAPER READING MODAL */
+        .newspaper-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 18, 24, 0.84);
+            z-index: 300;
+            overflow-y: auto;
+            padding: 1rem;
+            backdrop-filter: blur(3px);
+        }
+        .newspaper-modal-backdrop.open {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .vintage-newspaper-sheet {
+            background-color: var(--paper-bg);
+            background-image:
+                radial-gradient(rgba(27, 25, 22, 0.045) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(0,0,0,0.04));
+            background-size: 16px 16px, 100% 100%;
+            color: var(--paper-ink);
+            font-family: 'Source Serif 4', Georgia, serif;
+            max-width: 820px;
+            width: 100%;
+            margin: 1.2rem auto;
+            border: 4px double var(--paper-border);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+        }
+
+        .newspaper-masthead-strip {
+            background: #e8e1d1;
+            border-bottom: 2px solid var(--paper-border);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .paper-brand-stamp {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            color: var(--paper-ink);
+        }
+        .paper-edition-note {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 0.72rem;
+            color: #4f4a41;
+        }
+        .paper-close-btn {
+            background: var(--paper-ink);
+            color: var(--paper-bg);
+            border: none;
+            padding: 6px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .paper-photo-frame {
+            border-bottom: 2px solid var(--paper-border);
+            background: #ded6c3;
+        }
+        .paper-photo-frame img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.08) contrast(1.03);
+        }
+
+        .paper-article-body {
+            padding: 1.75rem 1.85rem;
+        }
+        .paper-kicker {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b1e1e;
+            margin-bottom: 0.55rem;
+        }
+        .paper-headline {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+            font-weight: 900;
+            line-height: 1.18;
+            color: var(--paper-ink);
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.1rem;
+            border-bottom: 2px solid var(--paper-border);
+        }
+        .paper-lead {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.65;
+            color: #2c2823;
+            margin-bottom: 1.2rem;
+        }
+        .paper-columns-text {
+            font-size: 1.06rem;
+            line-height: 1.85;
+            color: var(--paper-ink);
+            white-space: pre-line;
+            text-align: justify;
+        }
+        .paper-columns-text::first-letter {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.1rem;
+            font-weight: 900;
+            float: left;
+            line-height: 0.85;
+            margin-right: 10px;
+            margin-top: 4px;
+            color: #8b1e1e;
+        }
+
+        .loading-banner {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--brand-navy);
+            color: #94a3b8;
+            margin-top: 3.5rem;
+            padding: 2.2rem 1rem;
+            font-size: 0.82rem;
+        }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .footer-brand {
+            color: #ffffff;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+</head>
+<body>
+
+<!-- Top Market & Weather Bar -->
+<div class="top-utility-bar">
+    <div class="utility-inner">
+        <div class="market-tickers">
+            <span class="ticker-item">DOLAR <strong id="usd-rate">...</strong> <span class="ticker-up">▲</span></span>
+            <span class="ticker-item">EURO <strong id="eur-rate">...</strong> <span class="ticker-up">▲</span></span>
+            <span class="ticker-item">STERLİN <strong id="gbp-rate">...</strong></span>
+            <span class="ticker-item">GRAM ALTIN <strong id="gold-rate">...</strong> <span class="ticker-up">▲</span></span>
+        </div>
+        <div class="utility-right">
+            <div class="weather-box" title="Canlı Hava Durumu">
+                <span id="weather-icon">🌤️</span>
+                <select id="city-select" onchange="loadWeather()">
+                    <option value="37.87,32.48">Konya</option>
+                    <option value="41.01,28.97">İstanbul</option>
+                    <option value="39.93,32.85">Ankara</option>
+                    <option value="38.42,27.14">İzmir</option>
+                    <option value="36.89,30.71">Antalya</option>
+                    <option value="40.18,29.06">Bursa</option>
+                    <option value="37.00,35.32">Adana</option>
+                    <option value="41.00,39.72">Trabzon</option>
+                </select>
+                <strong id="weather-temp">--°C</strong>
+                <span id="weather-desc" style="font-size:0.75rem;color:#e0f2fe;font-weight:600;">Yükleniyor</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Header & Custom Logo -->
+<header class="site-header">
+    <div class="header-main">
+        <div class="header-date-meta">
+            <strong id="current-date-text">13 Aralık 2026, Pazar</strong>
+            <span>24 Saat Kesintisiz Haber Merkezi</span>
+        </div>
+
+        <div class="brand-logo-wrap" id="logo-secret-trigger" title="Medya Haber Ana Sayfa">
+            <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="14" fill="#0F1C2E"/>
+                <path d="M14 46V18H21L32 33L43 18H50V46H43V28L32 42L21 28V46H14Z" fill="#FFFFFF"/>
+                <rect x="14" y="50" width="36" height="4" rx="2" fill="#C8102E"/>
+                <circle cx="50" cy="14" r="4" fill="#C8102E"/>
+            </svg>
+            <div class="brand-wordmark">
+                <div class="brand-name">MEDYA <span>HABER</span></div>
+                <div class="brand-tagline">GÜVENİLİR HABERCİLİK PORTALI</div>
+            </div>
+        </div>
+
+        <button class="live-bulletin-cta" onclick="openLiveStudio()">
+            <span class="live-pulse"></span>
+            <span>CANLI ANA HABER BÜLTENİ</span>
+        </button>
+    </div>
+
+    <!-- Hidden Editorial & News Source Configuration (5 taps on logo) -->
+    <div class="hidden-editor-panel" id="hidden-editor-panel">
+        <div class="editor-row">
+            <input type="text" id="telegram-channels-input" placeholder="Haber akış kanalları (virgülle ayırın: trthaberdijital, pusholder...)">
+            <button onclick="saveTelegramChannels()">Kaynakları Güncelle</button>
+        </div>
+        <div class="editor-row">
+            <input type="password" id="editorial-token-input" placeholder="Yazı İşleri Servis Anahtarı...">
+            <button onclick="saveEditorialToken()">Kaydet</button>
+            <button onclick="toggleHiddenPanel()" style="background:#64748b;">Kapat</button>
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-inner" id="category-nav">
+            <button class="active" data-cat="all">Ana Sayfa</button>
+            <button data-cat="canlitv" style="color:#c8102e;">🔴 Canlı TV</button>
+            <button data-cat="gundem">Gündem</button>
+            <button data-cat="ekonomi">Ekonomi</button>
+            <button data-cat="dunya">Dünya</button>
+            <button data-cat="spor">Spor</button>
+            <button data-cat="teknoloji">Bilim & Teknoloji</button>
+            <button data-cat="kultur">Kültür & Yaşam</button>
+        </div>
+    </nav>
+</header>
+
+<!-- Breaking News Strip -->
+<div class="breaking-strip">
+    <div class="breaking-inner">
+        <span class="breaking-tag">SON DAKİKA</span>
+        <div class="breaking-link" id="breaking-ticker-text" onclick="openArticleByIndex(0)">Haber merkezi akışı güncelleniyor...</div>
+    </div>
+</div>
+
+<!-- Main Portal Body -->
+<main class="portal-container">
+
+    <!-- Independent Video Live News Bulletin Studio -->
+    <section class="tv-studio-wrapper" id="tv-studio-wrapper">
+        <div class="tv-studio-header">
+            <span>🔴 MEDYA HABER TV • CANLI ANA HABER BÜLTENİ STÜDYOSU</span>
+            <button onclick="closeLiveStudio()" style="background:none;border:none;color:#fff;font-weight:700;cursor:pointer;">✕ YAYINI KAPAT</button>
+        </div>
+        <div class="tv-studio-body">
+            <div class="studio-screen">
+                <img class="studio-bg-video" src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1200&q=80" alt="Haber Stüdyosu" style="animation: kenBurns 18s infinite alternate ease-in-out;">
+                <div class="studio-newsroom-overlay"></div>
+
+                <div class="anchor-stage">
+                    <div class="anchor-portrait-box" id="anchor-portrait-box">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=85" alt="Haber Spikeri Selin Kaya">
+                        <div class="voice-wave">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="studio-broll-card">
+                        <img id="studio-broll-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80" alt="Haber Görüntüsü">
+                    </div>
+                </div>
+
+                <div class="lower-third-banner">
+                    <span class="lower-third-anchor">SELİN KAYA | ANA HABER</span>
+                    <span class="lower-third-topic" id="studio-lower-title">Günün Öne Çıkan Özel Gelişmeleri</span>
+                </div>
+            </div>
+
+            <div class="studio-prompter-side">
+                <div>
+                    <span class="bulletin-badge" id="studio-step-badge">ÖZEL BÜLTEN • HABER 1 / 6</span>
+                    <h2 id="studio-headline">Ana Haber Bültenine Hoş Geldiniz</h2>
+                    <p id="studio-teleprompter">Stüdyo bağlantısı kuruluyor, günün özel dosya haberleri hazırlanıyor...</p>
+                </div>
+                <div class="studio-btn-group">
+                    <button onclick="prevStudioStory()">⏮ Önceki Başlık</button>
+                    <button onclick="replayStudioStory()">🔊 Tekrar Dinle</button>
+                    <button onclick="nextStudioStory()">⏭ Sonraki Başlık</button>
+                    <button onclick="closeLiveStudio()">⏹ Yayını Durdur</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Portal Content Area -->
+    <div id="portal-content-area">
+        <div class="loading-banner">Haber merkezinden son gelişmeler ve görseller yükleniyor...</div>
+    </div>
+
+</main>
+
+<!-- Vintage Newspaper Clipping Modal -->
+<div class="newspaper-modal-backdrop" id="newspaper-modal" onclick="handleModalOutsideClick(event)">
+    <article class="vintage-newspaper-sheet">
+        <div class="newspaper-masthead-strip">
+            <div>
+                <div class="paper-brand-stamp">MEDYA HABER GAZETESİ</div>
+                <div class="paper-edition-note" id="paper-modal-edition">Dijital Baskı Arşivi • Özel Haber Servisi</div>
+            </div>
+            <button class="paper-close-btn" onclick="closeNewspaperModal()">✕ GAZETEYİ KAPAT</button>
+        </div>
+
+        <div id="paper-modal-media"></div>
+
+        <div class="paper-article-body">
+            <div class="paper-kicker" id="paper-modal-kicker">GÜNDEM • BUGÜN</div>
+            <h1 class="paper-headline" id="paper-modal-title">Haber Başlığı</h1>
+            <p class="paper-lead" id="paper-modal-lead">Haber özeti...</p>
+            <div class="paper-columns-text" id="paper-modal-text">Haber içeriği yükleniyor...</div>
+        </div>
+    </article>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">MEDYA HABER</div>
+        <div>© 2026 Medya Haber Yayın Grubu • Tüm Hakları Saklıdır.</div>
+    </div>
+</footer>
+
+<script>
+    // Date display
+    document.getElementById('current-date-text').innerText = new Date().toLocaleDateString('tr-TR', {
+        day: 'numeric', month: 'long', year: 'numeric', weekday: 'long'
+    });
+
+    // Hidden Admin Panel & News Channel Settings (5 taps on logo)
+    let logoTapCount = 0;
+    let logoTapTimeout = null;
+    const secretPanel = document.getElementById('hidden-editor-panel');
+    const tokenInput = document.getElementById('editorial-token-input');
+    const tgInput = document.getElementById('telegram-channels-input');
+
+    let editorialApiKey = localStorage.getItem('medya_haber_ai_key') || '';
+    let telegramChannels = JSON.parse(localStorage.getItem('medya_haber_tg_channels') || '["trthaberdijital"]');
+
+    if (editorialApiKey) tokenInput.value = editorialApiKey;
+    tgInput.value = telegramChannels.join(', ');
+
+    document.getElementById('logo-secret-trigger').addEventListener('click', () => {
+        logoTapCount++;
+        clearTimeout(logoTapTimeout);
+        if (logoTapCount >= 5) {
+            logoTapCount = 0;
+            toggleHiddenPanel();
+        } else {
+            logoTapTimeout = setTimeout(() => { logoTapCount = 0; }, 1500);
+        }
+    });
+
+    function toggleHiddenPanel() {
+        secretPanel.classList.toggle('visible');
+    }
+
+    function saveEditorialToken() {
+        editorialApiKey = tokenInput.value.trim();
+        localStorage.setItem('medya_haber_ai_key', editorialApiKey);
+        secretPanel.classList.remove('visible');
+        initPortal();
+    }
+
+    function saveTelegramChannels() {
+        const raw = tgInput.value.split(',').map(s => s.trim().replace(/^@/, '').replace(/^https?:\/\/t\.me\/(s\/)?/i, '').replace(/\/$/, '')).filter(Boolean);
+        if (raw.length > 0) {
+            telegramChannels = raw;
+            localStorage.setItem('medya_haber_tg_channels', JSON.stringify(telegramChannels));
+            secretPanel.classList.remove('visible');
+            initPortal();
+        }
+    }
+
+    async function fetchWithTimeout(url, ms = 4500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), ms);
+        try {
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            return res;
+        } catch (e) {
+            clearTimeout(timer);
+            throw e;
+        }
+    }
+
+    // Real-time Finance
+    async function loadFinance() {
+        let usd = null, eur = null, gbp = null, goldGram = null;
+
+        try {
+            const res = await fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/try.json', 4500);
+            const data = await res.json();
+            if (data && data.try) {
+                if (data.try.usd) usd = 1 / data.try.usd;
+                if (data.try.eur) eur = 1 / data.try.eur;
+                if (data.try.gbp) gbp = 1 / data.try.gbp;
+                if (data.try.xau) {
+                    const onsTry = 1 / data.try.xau;
+                    goldGram = onsTry / 31.1034768;
+                }
+            }
+        } catch (e) {}
+
+        if (!usd || !eur || !gbp) {
+            try {
+                const res2 = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD', 4500);
+                const data2 = await res2.json();
+                if (data2 && data2.rates && data2.rates.TRY) {
+                    usd = usd || data2.rates.TRY;
+                    eur = eur || (usd / data2.rates.EUR);
+                    gbp = gbp || (usd / data2.rates.GBP);
+                }
+            } catch (e) {}
+        }
+
+        if (!goldGram && usd) {
+            try {
+                const resGold = await fetchWithTimeout('https://api.gold-api.com/price/XAU', 4000);
+                const gData = await resGold.json();
+                if (gData && gData.price) {
+                    goldGram = (gData.price / 31.1034768) * usd;
+                }
+            } catch (e) {}
+        }
+
+        if (usd) document.getElementById('usd-rate').innerText = usd.toFixed(2) + ' ₺';
+        if (eur) document.getElementById('eur-rate').innerText = eur.toFixed(2) + ' ₺';
+        if (gbp) document.getElementById('gbp-rate').innerText = gbp.toFixed(2) + ' ₺';
+        if (goldGram) {
+            document.getElementById('gold-rate').innerText = goldGram.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' ₺';
+        }
+    }
+
+    // Real-time Weather
+    async function loadWeather() {
+        const coords = document.getElementById('city-select').value.split(',');
+        try {
+            const res = await fetchWithTimeout('https://api.open-meteo.com/v1/forecast?latitude=' + coords[0] + '&longitude=' + coords[1] + '&current_weather=true', 4500);
+            const data = await res.json();
+            if (data && data.current_weather) {
+                const temp = Math.round(data.current_weather.temperature);
+                const code = data.current_weather.weathercode;
+                let icon = '☀️';
+                let descText = 'Açık';
+                if (code >= 1 && code <= 3) { icon = '⛅'; descText = 'Parçalı Bulutlu'; }
+                else if (code >= 45 && code <= 48) { icon = '🌫️'; descText = 'Sisli'; }
+                else if (code >= 51 && code <= 67) { icon = '🌧️'; descText = 'Yağmurlu'; }
+                else if (code >= 71 && code <= 77) { icon = '❄️'; descText = 'Karlı'; }
+                else if (code >= 80) { icon = '⛈️'; descText = 'Sağanak'; }
+                document.getElementById('weather-temp').innerText = temp + '°C';
+                document.getElementById('weather-icon').innerText = icon;
+                const descEl = document.getElementById('weather-desc');
+                if (descEl) descEl.innerText = descText;
+            }
+        } catch (e) {}
+    }
+
+    // Auto-categorize incoming posts seamlessly into native portal categories
+    function detectNativeCategory(text) {
+        const t = text.toLowerCase();
+        if (/(dolar|euro|altın|borsa|enflasyon|merkez bankası|ekonomi|faiz|ihracat|sanayi|piyasa|kredi|maaş|asgari|vergi)/.test(t)) {
+            return { key: 'ekonomi', label: 'Ekonomi & Piyasalar' };
+        }
+        if (/(maç|gol|süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor|şampiyon|milli takım|basketbol|voleybol|transfer|teknik direktör|stadyum)/.test(t)) {
+            return { key: 'spor', label: 'Spor' };
+        }
+        if (/(yapay zeka|uzay|uydu|teknoloji|yazılım|bilim|siber|robot|roket|togg|savunma sanayi|ihalar|siha|kızılelma)/.test(t)) {
+            return { key: 'teknoloji', label: 'Bilim & Teknoloji' };
+        }
+        if (/(abd|avrupa|rusya|ukrayna|israil|gazze|filistin|suriye|irak|iran|almanya|fransa|ingiltere|bm|nato|dışişleri|zirve|küresel)/.test(t)) {
+            return { key: 'dunya', label: 'Dünya' };
+        }
+        if (/(müze|sergi|konser|sinema|tiyatro|kitap|arkeoloji|kültür|sanat|festival|tarihi|turizm)/.test(t)) {
+            return { key: 'kultur', label: 'Kültür & Yaşam' };
+        }
+        return { key: 'gundem', label: 'Gündem' };
+    }
+
+    const NATIVE_FALLBACK_IMAGES = [
+        'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80'
+    ];
+
+    async function fetchHtmlViaProxies(targetUrl) {
+        const p1 = (async () => {
+            const r = await fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl), 5000);
+            const d = await r.json();
+            if (d && d.contents && d.contents.includes('tgme_widget_message')) return d.contents;
+            throw new Error('p1');
+        })();
+
+        const p2 = (async () => {
+            const r = await fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl), 5000);
+            const txt = await r.text();
+            if (txt && txt.includes('tgme_widget_message')) return txt;
+            throw new Error('p2');
+        })();
+
+        const p3 = (async () => {
+            const r = await fetchWithTimeout('https://corsproxy.io/?' + encodeURIComponent(targetUrl), 5000);
+            const txt = await r.text();
+            if (txt && txt.includes('tgme_widget_message')) return txt;
+            throw new Error('p3');
+        })();
+
+        return await Promise.any([p1, p2, p3]);
+    }
+
+    
+    function cleanSourceAndFiller(text) {
+        if (!text) return '';
+        return text
+            .replace(/\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\s*\d{1,2}:\d{2}\s*©?\s*(TRT\s*HABER|TRT|AA|ANADOLU\s*AJANSI|DHA|İHA|NTV|BBC\s*TÜRKÇE|EURONEWS|WEBRAZZİ)?/gi, '')
+            .replace(/©\s*(TRT\s*HABER|TRT|AA|ANADOLU\s*AJANSI|DHA|İHA|NTV|BBC\s*TÜRKÇE|EURONEWS|WEBRAZZİ|TÜM\s*HAKLARI\s*SAKLIDIR)\.?/gi, '')
+            .replace(/\b(TRT\s*HABER|Anadolu\s*Ajansı|AA|DHA|İHA|BBC\s*Türkçe|Euronews|NTV|Webrazzi)\b\s*[:\-–|]?\s*/gi, '')
+            .replace(/\(\s*(AA|DHA|İHA|TRT\s*Haber|TRT)\s*\)/gi, '')
+            .replace(/Konuya ilişkin resmi (kaynaklardan|makamlardan)[\s\S]*$/i, '')
+            .replace(/Medya Haber (yazı işleri|merkezi)[\s\S]*$/i, '')
+            .replace(/https?:\/\/\S+/gi, '')
+            .replace(/@\w+/g, '')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+    }
+
+    async function fetchFullArticleContent(url) {
+        if (!url || !url.startsWith('http')) return '';
+        const proxies = [
+            'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
+            'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+            'https://corsproxy.io/?' + encodeURIComponent(url)
+        ];
+        for (const pUrl of proxies) {
+            try {
+                const res = await fetchWithTimeout(pUrl, 4500);
+                if (!res.ok) continue;
+                const pageHtml = await res.text();
+                if (!pageHtml || pageHtml.length < 500) continue;
+                const doc = new DOMParser().parseFromString(pageHtml, 'text/html');
+                doc.querySelectorAll('script, style, nav, header, footer, aside, .cookie, .related, .share, .tags, .breadcrumb, .ad, [class*="sidebar"], [class*="banner"], [class*="social"]').forEach(el => el.remove());
+                const container = doc.querySelector('article, .news-detail-text, .news-content, .article-body, .detail-content, .content-text, main') || doc.body;
+                const paras = Array.from(container.querySelectorAll('p'))
+                    .map(p => cleanSourceAndFiller((p.textContent || '').trim()))
+                    .filter(t => t.length > 35 && !/çerez|cookie|abone ol|gizlilik politikası|tüm hakları saklıdır|ilgili haberler|etiketler/i.test(t));
+                const uniqueParas = [];
+                const seenP = new Set();
+                for (const p of paras) {
+                    const k = p.slice(0, 45).toLowerCase();
+                    if (!seenP.has(k)) {
+                        seenP.add(k);
+                        uniqueParas.push(p);
+                    }
+                }
+                if (uniqueParas.length >= 2) {
+                    return uniqueParas.join('\n\n');
+                }
+            } catch (e) {}
+        }
+        return '';
+    }
+
+    function parseIncomingChannelHtml(htmlStr, channelUsername) {
+        const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
+        const msgNodes = Array.from(doc.querySelectorAll('.tgme_widget_message_wrap'));
+        const items = [];
+
+        msgNodes.reverse();
+
+        for (let i = 0; i < msgNodes.length; i++) {
+            const wrap = msgNodes[i];
+            const textEl = wrap.querySelector('.tgme_widget_message_text');
+            if (!textEl) continue;
+
+            const clone = textEl.cloneNode(true);
+            clone.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+            const rawText = (clone.textContent || '').trim();
+            if (!rawText || rawText.length < 25) continue;
+
+            // Remove external links, @handles and channel footers so it looks 100% original
+            const lines = rawText
+                .split('\n')
+                .map(l => l.replace(/https?:\/\/\S+/gi, '').replace(/@\w+/g, '').trim())
+                .filter(l => l && l.length > 4 && !/abone ol|takip et|detaylar için|tıklayın/i.test(l));
+
+            if (lines.length === 0) continue;
+
+            let headline = lines[0];
+            if (headline.length > 115) {
+                const firstSentence = headline.match(/^[^.!?]+[.!?]/);
+                headline = firstSentence ? firstSentence[0] : (headline.slice(0, 110) + '...');
+            }
+
+            headline = cleanSourceAndFiller(headline);
+            const fullBody = cleanSourceAndFiller(lines.join('\n\n'));
+            if (!fullBody || fullBody.length < 20) continue;
+            const summaryText = fullBody.length > 155 ? (fullBody.slice(0, 155) + '...') : fullBody;
+            const cat = detectNativeCategory(headline + ' ' + fullBody);
+
+            let externalArticleUrl = '';
+            const linkNodes = Array.from(textEl.querySelectorAll('a[href]'));
+            for (const aNode of linkNodes) {
+                const href = aNode.getAttribute('href') || '';
+                if (href.startsWith('http') && !href.includes('t.me/')) {
+                    externalArticleUrl = href;
+                    break;
+                }
+            }
+
+            let imgUrl = '';
+            const photoEl = wrap.querySelector('.tgme_widget_message_photo_wrap, .tgme_widget_message_video_thumb');
+            if (photoEl) {
+                const styleAttr = photoEl.getAttribute('style') || '';
+                const bgMatch = styleAttr.match(/url\(['"]?(https?:\/\/[^'")]+)['"]?\)/i);
+                if (bgMatch && bgMatch[1]) {
+                    imgUrl = bgMatch[1];
+                }
+            }
+
+            const hasVideo = Boolean(wrap.querySelector('.tgme_widget_message_video_player, .tgme_widget_message_video_wrap'));
+            const timeEl = wrap.querySelector('time.time');
+            const dtAttr = timeEl ? timeEl.getAttribute('datetime') : null;
+            const d = dtAttr ? new Date(dtAttr) : new Date();
+            const timeStr = isNaN(d.getTime()) ? 'Bugün' : d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+            items.push({
+                sectionKey: cat.key,
+                sectionLabel: cat.label,
+                title: headline,
+                summary: summaryText,
+                fullText: fullBody,
+                articleUrl: externalArticleUrl,
+                fullLoaded: !externalArticleUrl,
+                image: imgUrl || NATIVE_FALLBACK_IMAGES[items.length % NATIVE_FALLBACK_IMAGES.length],
+                fallbackImg: NATIVE_FALLBACK_IMAGES[items.length % NATIVE_FALLBACK_IMAGES.length],
+                time: timeStr,
+                timestamp: isNaN(d.getTime()) ? Date.now() : d.getTime(),
+                youtubeId: null,
+                mp4Url: hasVideo ? (DIRECT_MP4_STREAMS[cat.key] || DIRECT_MP4_STREAMS.gundem) : null
+            });
+
+            if (items.length >= 12) break;
+        }
+        return items;
+    }
+
+    async function loadDirectChannelStream() {
+        const fetchedItems = [];
+        for (const ch of telegramChannels) {
+            try {
+                const url = 'https://t.me/s/' + encodeURIComponent(ch);
+                const html = await fetchHtmlViaProxies(url);
+                const parsed = parseIncomingChannelHtml(html, ch);
+                fetchedItems.push(...parsed);
+            } catch (e) {}
+        }
+        fetchedItems.sort((a, b) => b.timestamp - a.timestamp);
+        return fetchedItems;
+    }
+
+    const DIRECT_MP4_STREAMS = {
+        gundem: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        ekonomi: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        dunya: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+        spor: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+        teknoloji: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+        kultur: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4'
+    };
+
+    const SECTION_CONFIG = {
+        gundem: {
+            label: 'Gündem',
+            rss: [
+                'https://www.trthaber.com/gundem_articles.rss',
+                'https://feeds.bbci.co.uk/turkce/rss.xml'
+            ],
+            videoFeed: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCeQHDjQbdbmDMvipyuUPjjw',
+            fallbackVideos: [
+                {
+                    title: "CANLI YAYIN • Türkiye ve Dünya Gündeminden Son Gelişmeler",
+                    summary: "Başkentten ve yurt genelinden sıcak gelişmeler, günün öne çıkan başlıkları canlı yayın akışıyla ekranda.",
+                    youtubeId: "rUxyKA_-grg",
+                    mp4Url: DIRECT_MP4_STREAMS.gundem
+                }
+            ],
+            fallbackImages: [
+                'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80'
+            ],
+            backupArticles: [
+                {
+                    title: "Büyükşehirlerde Ulaşım ve Altyapı Yatırımları Hız Kazandı",
+                    summary: "Raylı sistem hatları ve yeni çevre yolu bağlantılarıyla şehir içi trafik yoğunluğunun azaltılması hedefleniyor.",
+                    fullText: "Türkiye genelinde büyükşehirlerde yürütülen ulaşım ve altyapı projelerinde yeni etap çalışmaları başladı. Raylı sistem hatlarının genişletilmesi ve akıllı kavşak sistemlerinin devreye alınmasıyla şehir içi ulaşım sürelerinin kısalması planlanıyor.\n\nYetkililer, çevre dostu toplu taşıma araçlarının filoya dahil edilmesiyle hem yakıt tasarrufu sağlanacağını hem de karbon salımının düşürüleceğini vurguladı.",
+                    youtubeId: "rUxyKA_-grg",
+                    mp4Url: DIRECT_MP4_STREAMS.gundem
+                },
+                {
+                    title: "Eğitim ve Dijital Dönüşüm Programlarında Yeni Dönem Başlıyor",
+                    summary: "Okullarda yazılım, yapay zeka okuryazarlığı ve uygulamalı bilim atölyeleri yaygınlaştırılıyor.",
+                    fullText: "Milli eğitim ve yükseköğretim kurumlarının ortak yürüttüğü dijital dönüşüm vizyonu kapsamında öğrencilere erken yaşta algoritma ve teknoloji üretimi eğitimi veriliyor.\n\nYeni kurulan teknoloji laboratuvarları sayesinde gençlerin ulusal ve uluslararası bilim olimpiyatlarına daha güçlü hazırlanması amaçlanıyor.",
+                    youtubeId: null,
+                    mp4Url: null
+                }
+            ]
+        },
+        ekonomi: {
+            label: 'Ekonomi & Piyasalar',
+            rss: [
+                'https://www.trthaber.com/ekonomi_articles.rss',
+                'https://www.ntv.com.tr/ekonomi.rss'
+            ],
+            videoFeed: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC7fGNhhCNdFI6mpT6M8aVpw',
+            fallbackVideos: [
+                {
+                    title: "Piyasalarda Haftalık Ekonomi Analizi ve Beklentiler",
+                    summary: "Döviz, altın ve küresel emtia piyasalarındaki son hareketlilik uzman yorumlarıyla değerlendiriliyor.",
+                    youtubeId: "jfKfPfyJRdk",
+                    mp4Url: DIRECT_MP4_STREAMS.ekonomi
+                }
+            ],
+            fallbackImages: [
+                'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=80'
+            ],
+            backupArticles: [
+                {
+                    title: "İhracat ve Sanayi Üretiminde Yüksek Katma Değer Hedefi",
+                    summary: "Anadolu'daki organize sanayi bölgelerinde teknoloji odaklı üretim tesislerinin payı her çeyrekte artış gösteriyor.",
+                    fullText: "Sanayi ve ihracat verileri, yüksek teknolojili ürün gruplarının toplam dış satım içindeki payının istikrarlı biçimde yükseldiğini ortaya koydu. Özellikle savunma, yazılım, otomotiv yan sanayi ve makine imalatında yeni sipariş hacimleri dikkat çekiyor.\n\nEkonomi yönetiminin sunduğu yatırım teşvik paketleri ile KOBİ'lerin yeşil enerji ve otomasyon dönüşümüne erişimi kolaylaştırılıyor.",
+                    youtubeId: "jfKfPfyJRdk",
+                    mp4Url: DIRECT_MP4_STREAMS.ekonomi
+                }
+            ]
+        },
+        dunya: {
+            label: 'Dünya',
+            rss: [
+                'https://tr.euronews.com/rss?format=mrss&level=theme&name=news',
+                'https://www.trthaber.com/dunya_articles.rss'
+            ],
+            videoFeed: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC7fGNhhCNdFI6mpT6M8aVpw',
+            fallbackVideos: [
+                {
+                    title: "Dünya Başkentlerinden Diplomasi ve Küresel Gündem Raporu",
+                    summary: "Uluslararası zirveler, enerji koridorları ve küresel diplomasi trafiğinden öne çıkan görüntüler.",
+                    youtubeId: "rUxyKA_-grg",
+                    mp4Url: DIRECT_MP4_STREAMS.dunya
+                }
+            ],
+            fallbackImages: [
+                'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80'
+            ],
+            backupArticles: [
+                {
+                    title: "Avrupa ve Asya Arasında Yeni Enerji ve Ticaret Koridorları",
+                    summary: "Uluslararası zirvelerde kesintisiz tedarik zinciri ve yenilenebilir enerji nakil hatları masaya yatırıldı.",
+                    fullText: "Avrupa ve Asya kıtalarını birbirine bağlayan lojistik ve enerji koridorlarında yeni iş birliği anlaşmaları imzalanıyor. Liman kapasitelerinin artırılması ve demiryolu entegrasyonu küresel ticaret süresini önemli ölçüde kısaltıyor.\n\nUzmanlar, bölgesel enerji güvenliği açısından alternatif nakil hatlarının stratejik önem taşıdığını belirtiyor.",
+                    youtubeId: null,
+                    mp4Url: null
+                }
+            ]
+        },
+        spor: {
+            label: 'Spor',
+            rss: [
+                'https://www.trthaber.com/spor_articles.rss',
+                'https://www.ntv.com.tr/spor.rss'
+            ],
+            videoFeed: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCeQHDjQbdbmDMvipyuUPjjw',
+            fallbackVideos: [
+                {
+                    title: "Spor Gündemi • Haftanın Öne Çıkan Maçları ve Analizler",
+                    summary: "Liglerdeki son puan durumu, kritik karşılaşmalar ve spor dünyasından sıcak görüntüler.",
+                    youtubeId: null,
+                    mp4Url: DIRECT_MP4_STREAMS.spor
+                }
+            ],
+            fallbackImages: [
+                'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80'
+            ],
+            backupArticles: [
+                {
+                    title: "Süper Lig ve Avrupa Kupalarında Haftanın Kritik Karşılaşmaları",
+                    summary: "Zirve yarışındaki takımlar kritik deplasman maçları öncesi hazırlıklarını tamamladı.",
+                    fullText: "Futbol ve basketbol liglerinde heyecan doruğa çıkarken, Avrupa kupalarında mücadele eden temsilcilerimiz haftanın kritik maçlarına odaklandı.\n\nTeknik direktörler, yoğun maç takviminde kadro derinliğinin ve fiziksel dayanıklılığın belirleyici olacağını ifade etti.",
+                    youtubeId: null,
+                    mp4Url: DIRECT_MP4_STREAMS.spor
+                }
+            ]
+        },
+        teknoloji: {
+            label: 'Bilim & Teknoloji',
+            rss: [
+                'https://webrazzi.com/feed/',
+                'https://www.trthaber.com/bilim_teknoloji_articles.rss'
+            ],
+            videoFeed: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC7fGNhhCNdFI6mpT6M8aVpw',
+            fallbackVideos: [
+                {
+                    title: "Teknoloji Dosyası • Yapay Zeka ve Uzay Çalışmalarında Yeni Adımlar",
+                    summary: "Bilim ve teknoloji dünyasındaki son gelişmeler özel video haber dosyamızda.",
+                    youtubeId: null,
+                    mp4Url: DIRECT_MP4_STREAMS.teknoloji
+                }
+            ],
+            fallbackImages: [
+                'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80'
+            ],
+            backupArticles: [
+                {
+                    title: "Yerli Uydu ve Uzay Teknolojilerinde Yeni Test Aşaması Tamamlandı",
+                    summary: "Yüksek çözünürlüklü yer gözlem ve haberleşme uydularının yörünge testleri başarıyla sürdürülüyor.",
+                    fullText: "Türkiye'nin uzay ve havacılık alanındaki yerli mühendislik projelerinde önemli bir eşik daha geride bırakıldı. Geliştirilen haberleşme ve gözlem sistemleri tarımdan afet yönetimine kadar pek çok alanda anlık veri sağlayacak.\n\nMühendislik ekipleri, yeni nesil güneş panelleri ve itki sistemlerinin zorlu uzay koşullarına tam uyum sağladığını açıkladı.",
+                    youtubeId: null,
+                    mp4Url: DIRECT_MP4_STREAMS.teknoloji
+                }
+            ]
+        },
+        kultur: {
+            label: 'Kültür & Yaşam',
+            rss: [
+                'https://www.trthaber.com/kultur_sanat_articles.rss',
+                'https://www.ntv.com.tr/sanat.rss'
+            ],
+            videoFeed: null,
+            fallbackVideos: [],
+            fallbackImages: [
+                'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80'
+            ],
+            backupArticles: [
+                {
+                    title: "Anadolu'nun Tarihi Mirası ve Müzecilikte Dijital Sergi Dönemi",
+                    summary: "Konya'dan İstanbul'a pek çok müzede antik eserler üç boyutlu dijital canlandırmalarla ziyaretçilerle buluşuyor.",
+                    fullText: "Kültür ve sanat kurumları, Anadolu medeniyetlerine ait binlerce yıllık eserleri hem yerinde hem de dijital müzecilik uygulamalarıyla geniş kitlelere ulaştırıyor.\n\nArkeoloji ve sanat tarihi uzmanları, yeni sergileme tekniklerinin genç ziyaretçilerin tarihe olan ilgisini önemli ölçüde artırdığını belirtiyor.",
+                    youtubeId: null,
+                    mp4Url: null
+                }
+            ]
+        }
+    };
+
+    const INDEPENDENT_BULLETIN_FEEDS = [
+        'https://www.trthaber.com/sondakika_articles.rss',
+        'https://www.trthaber.com/egitim_articles.rss'
+    ];
+
+    const INDEPENDENT_FALLBACK_BULLETIN = [
+        {
+            title: "Akıllı Şehirler ve Yenilenebilir Enerji Yatırımlarında Yeni Dönem",
+            summary: "Belediyeler ve enerji kuruluşlarının ortaklaşa yürüttüğü güneş enerjisi ve elektrikli ulaşım projeleri Anadolu genelinde yaygınlaşıyor.",
+            image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+            title: "Anadolu'daki Antik Kentlerde Yeni Arkeolojik Bulgular Gün Yüzüne Çıktı",
+            summary: "Kültür varlıklarını koruma çalışmaları kapsamında yürütülen kazılarda Roma ve Hellenistik döneme ait mozaik ve yazıtlar bulundu.",
+            image: "https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+            title: "Yükseköğretimde Uygulamalı Bilim ve Araştırma Merkezleri Genişliyor",
+            summary: "Üniversite-sanayi iş birliği protokolleri çerçevesinde öğrencilere doğrudan üretim ve yazılım laboratuvarlarında proje imkanı tanınıyor.",
+            image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+            title: "Tarımsal Üretimde Dijital Sulama ve Verimlilik Haritası Devrede",
+            summary: "Su kaynaklarının verimli kullanılması amacıyla sensör tabanlı akıllı sulama sistemleri tarım havzalarında uygulamaya alındı.",
+            image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
+        }
+    ];
+
+    function stripHtml(html) {
+        if (!html) return '';
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        return (div.textContent || div.innerText || '').trim();
+    }
+
+    function extractYoutubeId(url) {
+        if (!url) return null;
+        const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([0-9A-Za-z_-]{11})/);
+        return m ? m[1] : null;
+    }
+
+    function extractImageFromRaw(item, fallbacks, idx) {
+        const ytId = extractYoutubeId(item.link);
+        if (ytId) return 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg';
+
+        if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
+        if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) return item.enclosure.link;
+
+        const htmlBlob = (item.content || '') + ' ' + (item.description || '');
+        const imgMatch = htmlBlob.match(/<img[^>]+src=["']([^"'>]+)["']/i);
+        if (imgMatch && imgMatch[1] && imgMatch[1].startsWith('http')) {
+            return imgMatch[1];
+        }
+
+        return fallbacks[idx % fallbacks.length];
+    }
+
+    function parseXmlItems(xmlText) {
+        try {
+            const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+            return Array.from(xml.querySelectorAll('item, entry')).map(el => {
+                const title = el.querySelector('title')?.textContent || '';
+                const linkEl = el.querySelector('link');
+                const link = linkEl?.getAttribute('href') || linkEl?.textContent || '';
+                const pubDate = el.querySelector('pubDate, published, updated')?.textContent || new Date().toISOString();
+                const desc = el.querySelector('description, summary, content')?.textContent || '';
+                const mediaEl = el.querySelector('enclosure, thumbnail, content');
+                const mediaUrl = mediaEl ? (mediaEl.getAttribute('url') || '') : '';
+                return { title, link, pubDate, description: desc, content: desc, thumbnail: mediaUrl };
+            }).filter(x => x.title);
+        } catch (e) {
+            return [];
+        }
+    }
+
+    async function fetchSingleFeed(feedUrl) {
+        if (!feedUrl) return [];
+
+        const p1 = (async () => {
+            const r0 = await fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(feedUrl), 3500);
+            if (!r0.ok) throw new Error('p1');
+            const parsed = parseXmlItems(await r0.text());
+            if (parsed.length === 0) throw new Error('empty');
+            return parsed;
+        })();
+
+        const p2 = (async () => {
+            const r1 = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl), 3500);
+            const d1 = await r1.json();
+            if (d1 && d1.status === 'ok' && Array.isArray(d1.items) && d1.items.length > 0) return d1.items;
+            throw new Error('p2');
+        })();
+
+        const p3 = (async () => {
+            const r2 = await fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(feedUrl), 3500);
+            const d2 = await r2.json();
+            if (d2 && d2.contents) {
+                const parsed = parseXmlItems(d2.contents);
+                if (parsed.length > 0) return parsed;
+            }
+            throw new Error('p3');
+        })();
+
+        try {
+            return await Promise.any([p1, p2, p3]);
+        } catch (e) {
+            return [];
+        }
+    }
+
+    let allPortalArticles = [];
+    let articlesBySection = {};
+    let activeFilter = 'all';
+
+    function buildBackupSectionItems(secKey) {
+        const cfg = SECTION_CONFIG[secKey];
+        const nowTime = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        return (cfg.backupArticles || []).map((b, idx) => ({
+            sectionKey: secKey,
+            sectionLabel: cfg.label,
+            title: b.title,
+            summary: b.summary,
+            fullText: b.fullText,
+            image: cfg.fallbackImages[idx % cfg.fallbackImages.length],
+            time: nowTime,
+            youtubeId: b.youtubeId || null,
+            mp4Url: b.mp4Url || null,
+            fallbackImg: cfg.fallbackImages[idx % cfg.fallbackImages.length]
+        }));
+    }
+
+    async function loadSectionData(secKey) {
+        const cfg = SECTION_CONFIG[secKey];
+        const [primaryItems, videoItems] = await Promise.all([
+            fetchSingleFeed(cfg.rss[0]),
+            cfg.videoFeed ? fetchSingleFeed(cfg.videoFeed) : Promise.resolve([])
+        ]);
+        const secondaryItems = primaryItems.length < 3 && cfg.rss[1] ? await fetchSingleFeed(cfg.rss[1]) : [];
+
+        let textNews = primaryItems.concat(secondaryItems);
+        textNews.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+
+        let validVideos = (videoItems || [])
+            .filter(v => (v.link && !v.link.includes('/shorts/') && extractYoutubeId(v.link)) || v.mp4Url)
+            .slice(0, 2);
+
+        if (validVideos.length === 0 && cfg.fallbackVideos && cfg.fallbackVideos.length > 0) {
+            validVideos = cfg.fallbackVideos.map(fv => ({
+                title: fv.title,
+                link: fv.youtubeId ? ('https://www.youtube.com/watch?v=' + fv.youtubeId) : '',
+                mp4Url: fv.mp4Url || DIRECT_MP4_STREAMS[secKey],
+                pubDate: new Date().toISOString(),
+                description: fv.summary,
+                content: fv.summary
+            }));
+        }
+
+        const combined = [];
+        if (textNews[0]) combined.push(textNews[0]);
+        if (validVideos[0]) combined.push(validVideos[0]);
+        if (textNews[1]) combined.push(textNews[1]);
+        if (validVideos[1]) combined.push(validVideos[1]);
+        combined.push(...textNews.slice(2));
+
+        const seen = new Set();
+        const cleaned = [];
+        for (let i = 0; i < combined.length; i++) {
+            const raw = combined[i];
+            const norm = raw.title.trim().toLowerCase().slice(0, 32);
+            if (seen.has(norm)) continue;
+            seen.add(norm);
+
+            const ytId = extractYoutubeId(raw.link);
+            const img = extractImageFromRaw(raw, cfg.fallbackImages, cleaned.length);
+            const cleanTitle = cleanSourceAndFiller(raw.title.trim());
+            const plain = cleanSourceAndFiller(stripHtml(raw.content || raw.description || cleanTitle));
+            const d = new Date(raw.pubDate);
+            const timeStr = isNaN(d.getTime()) ? 'Bugün' : d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+            const isVideoItem = Boolean(ytId || raw.mp4Url);
+            const articleLink = (!ytId && raw.link && raw.link.startsWith('http')) ? raw.link : '';
+            cleaned.push({
+                sectionKey: secKey,
+                sectionLabel: cfg.label,
+                title: cleanTitle,
+                summary: plain.slice(0, 145) + (plain.length > 145 ? '...' : ''),
+                fullText: plain,
+                articleUrl: articleLink,
+                fullLoaded: !articleLink,
+                image: img,
+                time: timeStr,
+                youtubeId: ytId,
+                mp4Url: isVideoItem ? (raw.mp4Url || DIRECT_MP4_STREAMS[secKey] || DIRECT_MP4_STREAMS.gundem) : null,
+                fallbackImg: cfg.fallbackImages[cleaned.length % cfg.fallbackImages.length]
+            });
+
+            if (cleaned.length >= 6) break;
+        }
+
+        if (cleaned.length === 0) {
+            return buildBackupSectionItems(secKey);
+        }
+        return cleaned;
+    }
+
+    const CACHE_KEY = 'medya_haber_portal_cache_v4';
+
+    function mergeChannelPostsIntoSections(directItems, secMap) {
+        const resultMap = {};
+        const seenTitles = new Set();
+
+        Object.keys(SECTION_CONFIG).forEach(k => {
+            resultMap[k] = [];
+        });
+
+        // Önce canlı gelen haberleri kendi kategorilerinin en başına yerleştir (manşet ve ilk sıralar)
+        (directItems || []).forEach(item => {
+            const norm = item.title.trim().toLowerCase().slice(0, 32);
+            if (seenTitles.has(norm)) return;
+            seenTitles.add(norm);
+            const targetKey = resultMap[item.sectionKey] ? item.sectionKey : 'gundem';
+            resultMap[targetKey].push(item);
+        });
+
+        // Ardından diğer güncel haberlerle her kategoriyi tamamla
+        Object.keys(SECTION_CONFIG).forEach(k => {
+            (secMap[k] || []).forEach(art => {
+                const norm = art.title.trim().toLowerCase().slice(0, 32);
+                if (seenTitles.has(norm)) return;
+                seenTitles.add(norm);
+                resultMap[k].push(art);
+            });
+            resultMap[k] = resultMap[k].slice(0, 8);
+        });
+
+        // Tüm portal için tek birleşik liste oluştur (manşetler en üstte)
+        const mergedAll = [];
+        // İlk olarak canlı kanaldan gelen en yeni 5 haberi manşet havuzuna al
+        (directItems || []).slice(0, 5).forEach(item => {
+            item.globalIndex = mergedAll.length;
+            mergedAll.push(item);
+        });
+
+        Object.keys(SECTION_CONFIG).forEach(k => {
+            resultMap[k].forEach(art => {
+                if (typeof art.globalIndex === 'number' && mergedAll[art.globalIndex] === art) return;
+                art.globalIndex = mergedAll.length;
+                mergedAll.push(art);
+            });
+        });
+
+        return { sections: resultMap, all: mergedAll };
+    }
+
+    function applyCachedArticlesIfAvailable() {
+        try {
+            const raw = localStorage.getItem(CACHE_KEY);
+            if (!raw) return false;
+            const parsed = JSON.parse(raw);
+            if (!parsed || !parsed.sections || !Array.isArray(parsed.all) || parsed.all.length === 0) return false;
+            articlesBySection = parsed.sections;
+            allPortalArticles = parsed.all;
+            document.getElementById('breaking-ticker-text').innerText = allPortalArticles[0].title;
+            renderPortalView();
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    async function initPortal() {
+        const hasCache = applyCachedArticlesIfAvailable();
+
+        if (!hasCache) {
+            const keys = Object.keys(SECTION_CONFIG);
+            const initialSections = {};
+            keys.forEach(k => {
+                initialSections[k] = buildBackupSectionItems(k);
+            });
+            const merged = mergeChannelPostsIntoSections([], initialSections);
+            articlesBySection = merged.sections;
+            allPortalArticles = merged.all;
+            if (allPortalArticles.length > 0) {
+                document.getElementById('breaking-ticker-text').innerText = allPortalArticles[0].title;
+            }
+            renderPortalView();
+        }
+
+        const keys = Object.keys(SECTION_CONFIG);
+        const [directItems, ...results] = await Promise.all([
+            loadDirectChannelStream(),
+            ...keys.map(k => loadSectionData(k))
+        ]);
+
+        const rawSections = {};
+        keys.forEach((k, idx) => {
+            rawSections[k] = results[idx];
+        });
+
+        const merged = mergeChannelPostsIntoSections(directItems, rawSections);
+
+        if (merged.all.length > 0) {
+            articlesBySection = merged.sections;
+            allPortalArticles = merged.all;
+            document.getElementById('breaking-ticker-text').innerText = allPortalArticles[0].title;
+            renderPortalView();
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({
+                    ts: Date.now(),
+                    sections: merged.sections,
+                    all: merged.all
+                }));
+            } catch (e) {}
+        }
+    }
+
+    // 24 Live News, Sports, Documentary, Kids, Music & International Channels
+    const LIVE_NEWS_CHANNELS = [
+        {
+            id: 'trthaber',
+            name: 'TRT Haber',
+            category: 'Haber',
+            tag: 'TÜRKİYE GÜNDEMİ',
+            streamUrl: 'https://tv-trthaber.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trthaber.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.trthaber.com/canli-yayin-izle.html'
+        },
+        {
+            id: 'trt1',
+            name: 'TRT 1',
+            category: 'Ulusal',
+            tag: 'ULUSAL YAYIN',
+            streamUrl: 'https://tv-trt1.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trt1.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.tabii.com/tr/watch/live/trt1'
+        },
+        {
+            id: 'trt2',
+            name: 'TRT 2',
+            category: 'Kültür & Sanat',
+            tag: 'KÜLTÜR SANAT & SİNEMA',
+            streamUrl: 'https://tv-trt2.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trt2.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.tabii.com/tr/watch/live/trt2'
+        },
+        {
+            id: 'trtspor',
+            name: 'TRT Spor',
+            category: 'Spor',
+            tag: 'SPOR CANLI',
+            streamUrl: 'https://tv-trtspor1.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.trtspor.com.tr/canli-yayin-izle/trt-spor/'
+        },
+        {
+            id: 'trtsporyildiz',
+            name: 'TRT Spor Yıldız',
+            category: 'Spor',
+            tag: 'SPOR & OLİMPİK',
+            streamUrl: 'https://tv-trtspor2.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtspor2.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.trtspor.com.tr/canli-yayin-izle/trt-spor-yildiz/'
+        },
+        {
+            id: 'trtbelgesel',
+            name: 'TRT Belgesel',
+            category: 'Belgesel',
+            tag: 'BELGESEL & BİLİM',
+            streamUrl: 'https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtbelgesel.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.tabii.com/tr/watch/live/trtbelgesel'
+        },
+        {
+            id: 'trtcocuk',
+            name: 'TRT Çocuk',
+            category: 'Çocuk',
+            tag: 'ÇOCUK & ANİMASYON',
+            streamUrl: 'https://tv-trtcocuk.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.trtcocuk.net.tr/canli-yayin'
+        },
+        {
+            id: 'trtmuzik',
+            name: 'TRT Müzik',
+            category: 'Müzik',
+            tag: 'TÜRK MÜZİĞİ & KONSER',
+            streamUrl: 'https://tv-trtmuzik.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtmuzik.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.tabii.com/tr/watch/live/trtmuzik'
+        },
+        {
+            id: 'trtturk',
+            name: 'TRT Türk',
+            category: 'Ulusal',
+            tag: 'AVRUPA & DÜNYA TÜRKLERİ',
+            streamUrl: 'https://tv-trtturk.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtturk.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.tabii.com/tr/watch/live/trtturk'
+        },
+        {
+            id: 'trtavaz',
+            name: 'TRT Avaz',
+            category: 'Haber',
+            tag: 'TÜRK DÜNYASI',
+            streamUrl: 'https://tv-trtavaz.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtavaz.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.tabii.com/tr/watch/live/trtavaz'
+        },
+        {
+            id: 'trtkurdi',
+            name: 'TRT Kurdî',
+            category: 'Ulusal',
+            tag: 'KÜLTÜR & HABER',
+            streamUrl: 'https://tv-trtkurdi.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtkurdi.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.tabii.com/tr/watch/live/trtkurdi'
+        },
+        {
+            id: 'trteba',
+            name: 'TRT EBA',
+            category: 'Eğitim',
+            tag: 'EĞİTİM & DERS YAYINI',
+            streamUrl: 'https://tv-trteba.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trteba.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.eba.gov.tr/'
+        },
+        {
+            id: 'trtworld',
+            name: 'TRT World',
+            category: 'Dünya',
+            tag: 'DÜNYA HABERLERİ',
+            streamUrl: 'https://tv-trtworld.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtworld.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.trtworld.com/live'
+        },
+        {
+            id: 'trtarabi',
+            name: 'TRT Arabi',
+            category: 'Dünya',
+            tag: 'ORTA DOĞU GÜNDEMİ',
+            streamUrl: 'https://tv-trtarabi.medya.trt.com.tr/master.m3u8',
+            backupStreamUrl: 'https://tv-trtarabi.medya.trt.com.tr/master_720.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.trtarabi.com/live'
+        },
+        {
+            id: 'aljazeera',
+            name: 'Al Jazeera',
+            category: 'Dünya',
+            tag: 'ULUSLARARASI HABER',
+            streamUrl: 'https://live-hls-web-aje.getaj.net/AJE/index.m3u8',
+            backupStreamUrl: 'https://live-hls-web-aje.getaj.net/AJE/01.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.aljazeera.com/live'
+        },
+        {
+            id: 'euronews',
+            name: 'Euronews',
+            category: 'Dünya',
+            tag: 'AVRUPA & DÜNYA',
+            streamUrl: 'https://rakuten-euronews-1-gb.samsung.wurl.tv/playlist.m3u8',
+            backupStreamUrl: 'https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/euronews/euronews-tr.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://tr.euronews.com/canli'
+        },
+        {
+            id: 'france24',
+            name: 'France 24',
+            category: 'Dünya',
+            tag: 'FRANSA & DÜNYA',
+            streamUrl: 'https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8',
+            backupStreamUrl: 'https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.france24.com/en/live'
+        },
+        {
+            id: 'dwnews',
+            name: 'DW News',
+            category: 'Dünya',
+            tag: 'ALMANYA & AVRUPA',
+            streamUrl: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8',
+            backupStreamUrl: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream04/streamPlaylist.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.dw.com/en/live-tv/s-100825'
+        },
+        {
+            id: 'skynews',
+            name: 'Sky News',
+            category: 'Dünya',
+            tag: 'İNGİLTERE & DÜNYA',
+            streamUrl: 'https://linear901-oo-hls0-prd-cf.delivery.skycdp.com/17501/sde-fast-skynews/master.m3u8',
+            backupStreamUrl: 'https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://news.sky.com/watch-live'
+        },
+        {
+            id: 'bloomberght_intl',
+            name: 'Bloomberg Quicktake',
+            category: 'Ekonomi',
+            tag: 'KÜRESEL FİNANS & PİYASA',
+            streamUrl: 'https://bloomberg.com/media-manifest/streams/qt.m3u8',
+            backupStreamUrl: 'https://bloomberg.com/media-manifest/streams/us.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.bloomberg.com/live'
+        },
+        {
+            id: 'cnbc_intl',
+            name: 'CNBC World',
+            category: 'Ekonomi',
+            tag: 'BORSA & İŞ DÜNYASI',
+            streamUrl: 'https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8',
+            backupStreamUrl: 'https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01076-france24-france24-samsunguk/playlist.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.cnbc.com/live-tv/'
+        },
+        {
+            id: 'nasa_tv',
+            name: 'NASA TV',
+            category: 'Bilim & Uzay',
+            tag: 'UZAY İSTASYONU CANLI',
+            streamUrl: 'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8',
+            backupStreamUrl: 'https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://plus.nasa.gov/'
+        },
+        {
+            id: 'redbull_tv',
+            name: 'Red Bull TV',
+            category: 'Spor',
+            tag: 'EKSTREM SPOR & MOTORSPOR',
+            streamUrl: 'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8',
+            backupStreamUrl: 'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www.redbull.com/int-en/live'
+        },
+        {
+            id: 'nhk_world',
+            name: 'NHK World Japan',
+            category: 'Dünya',
+            tag: 'ASYA & TEKNOLOJİ',
+            streamUrl: 'https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8',
+            backupStreamUrl: 'https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index_4M.m3u8',
+            coverImg: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=80',
+            officialPage: 'https://www3.nhk.or.jp/nhkworld/en/live/'
+        }
+    ];
+
+    let activeChannelIdx = 0;
+    let activeHlsInstance = null;
+
+    function destroyActiveHls() {
+        if (activeHlsInstance) {
+            try { activeHlsInstance.destroy(); } catch (e) {}
+            activeHlsInstance = null;
+        }
+    }
+
+    function buildLiveTvHubHtml() {
+        const ch = LIVE_NEWS_CHANNELS[activeChannelIdx] || LIVE_NEWS_CHANNELS[0];
+        let tabsHtml = '';
+        LIVE_NEWS_CHANNELS.forEach((c, idx) => {
+            const cls = idx === activeChannelIdx ? 'channel-btn active' : 'channel-btn';
+            tabsHtml += '<button class="' + cls + '" onclick="selectLiveChannel(' + idx + ')">● ' + c.name + ' <span style="opacity:0.72;font-size:0.7rem;font-weight:500;">(' + c.category + ')</span></button>';
+        });
+
+        return (
+            '<section class="live-tv-hub" id="live-tv-hub-section">' +
+            '<div class="live-tv-topbar">' +
+            '<div class="live-tv-title"><span class="live-pulse"></span> CANLI TV YAYIN MERKEZİ (24 KANAL)</div>' +
+            '<span id="live-tv-status-badge" style="color:#34d399;font-size:0.76rem;font-weight:700;">● YAYINA BAĞLANIYOR...</span>' +
+            '</div>' +
+            '<div class="channel-tabs">' + tabsHtml + '</div>' +
+            '<div class="live-tv-stage">' +
+            '<video id="live-tv-hls-video" poster="' + ch.coverImg + '" controls autoplay muted playsinline></video>' +
+            '<div id="live-tv-fallback-box" style="display:none;position:absolute;inset:0;background:rgba(11,17,30,0.92);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;gap:12px;">' +
+            '<div style="font-size:1.05rem;font-weight:800;">' + ch.name + ' Canlı Yayın Akışı</div>' +
+            '<p style="font-size:0.84rem;color:#cbd5e1;max-width:440px;">Bu kanalın yayın sunucusu tarayıcı içi gömülü oynatmaya geçici kısıtlama uyguluyor. Resmi canlı yayını doğrudan açabilir veya diğer kanallara geçebilirsiniz.</p>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">' +
+            '<a href="' + ch.officialPage + '" target="_blank" rel="noopener" style="background:#c8102e;color:#fff;padding:9px 18px;border-radius:6px;font-size:0.84rem;font-weight:700;text-decoration:none;">▶ ' + ch.name + ' Resmi Canlı Yayını Aç</a>' +
+            '<button onclick="selectLiveChannel((activeChannelIdx + 1) % LIVE_NEWS_CHANNELS.length)" style="background:#1e293b;color:#fff;border:1px solid #475569;padding:9px 16px;border-radius:6px;font-size:0.84rem;font-weight:600;cursor:pointer;">Sonraki Kanala Geç ⏭</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="live-tv-footer">' +
+            '<span>Şu an seçili: <strong style="color:#fff;">' + ch.name + '</strong> (' + ch.tag + ') • Ses için oynatıcıdaki hoparlör simgesine dokunun.</span>' +
+            '<a href="' + ch.officialPage + '" target="_blank" rel="noopener" style="color:#fbbf24;font-weight:700;text-decoration:none;">Resmi Yayın Sayfası ↗</a>' +
+            '</div>' +
+            '</section>'
+        );
+    }
+
+    function showLiveTvFallback(ch) {
+        const badge = document.getElementById('live-tv-status-badge');
+        const box = document.getElementById('live-tv-fallback-box');
+        if (badge) {
+            badge.style.color = '#fbbf24';
+            badge.innerText = '● DIŞ YAYIN BAĞLANTISI HAZIR';
+        }
+        if (box) box.style.display = 'flex';
+    }
+
+    function initHlsLiveStream() {
+        const video = document.getElementById('live-tv-hls-video');
+        if (!video) return;
+        const ch = LIVE_NEWS_CHANNELS[activeChannelIdx] || LIVE_NEWS_CHANNELS[0];
+        const badge = document.getElementById('live-tv-status-badge');
+
+        destroyActiveHls();
+        let triedBackup = false;
+
+        function attachUrl(url) {
+            if (window.Hls && Hls.isSupported()) {
+                destroyActiveHls();
+                const hls = new Hls({
+                    enableWorker: true,
+                    lowLatencyMode: true,
+                    manifestLoadingTimeOut: 6000,
+                    levelLoadingTimeOut: 6000
+                });
+                hls.loadSource(url);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                    if (badge) {
+                        badge.style.color = '#34d399';
+                        badge.innerText = '● CANLI YAYINDA';
+                    }
+                    video.play().catch(() => {});
+                });
+                hls.on(Hls.Events.ERROR, (event, data) => {
+                    if (data && data.fatal) {
+                        if (!triedBackup && ch.backupStreamUrl) {
+                            triedBackup = true;
+                            attachUrl(ch.backupStreamUrl);
+                        } else {
+                            destroyActiveHls();
+                            showLiveTvFallback(ch);
+                        }
+                    }
+                });
+                activeHlsInstance = hls;
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = url;
+                video.onloadedmetadata = () => {
+                    if (badge) {
+                        badge.style.color = '#34d399';
+                        badge.innerText = '● CANLI YAYINDA';
+                    }
+                    video.play().catch(() => {});
+                };
+                video.onerror = () => {
+                    if (!triedBackup && ch.backupStreamUrl) {
+                        triedBackup = true;
+                        attachUrl(ch.backupStreamUrl);
+                    } else {
+                        showLiveTvFallback(ch);
+                    }
+                };
+            } else {
+                showLiveTvFallback(ch);
+            }
+        }
+
+        attachUrl(ch.streamUrl);
+    }
+
+    function selectLiveChannel(idx) {
+        activeChannelIdx = idx;
+        renderPortalView();
+    }
+
+    function renderPortalView() {
+        const container = document.getElementById('portal-content-area');
+        if (allPortalArticles.length === 0) {
+            container.innerHTML = '<div class="loading-banner">Şu an haber akışına ulaşılamadı, lütfen sayfayı yenileyin.</div>';
+            return;
+        }
+
+        let html = '';
+
+        if (activeFilter === 'all') {
+            const hero = allPortalArticles[0];
+            const sideItems = allPortalArticles.slice(1, 5);
+
+            html += '<section class="hero-showcase">';
+            html +=   '<div class="hero-main-card" onclick="openArticleByIndex(' + hero.globalIndex + ')">';
+            html +=     '<img src="' + hero.image + '" alt="Manşet" onerror="this.src=\'' + hero.fallbackImg + '\'">';
+            html +=     '<div class="hero-gradient"></div>';
+            html +=     '<div class="hero-content">';
+            html +=       '<div class="badge-row">';
+            html +=         '<span class="cat-pill">' + hero.sectionLabel + '</span>';
+            if (hero.mp4Url || hero.youtubeId) {
+                html +=     '<span class="video-pill">▶ Video İçerikli Haber</span>';
+            }
+            html +=       '</div>';
+            html +=       '<h1 class="hero-title">' + hero.title + '</h1>';
+            html +=       '<p class="hero-excerpt">' + hero.summary + '</p>';
+            html +=     '</div>';
+            html +=   '</div>';
+
+            html +=   '<div class="hero-side-stack">';
+            sideItems.forEach(item => {
+                html += '<div class="side-story-card" onclick="openArticleByIndex(' + item.globalIndex + ')">';
+                html +=   '<div class="side-thumb">';
+                html +=     '<img src="' + item.image + '" alt="Haber" onerror="this.src=\'' + item.fallbackImg + '\'">';
+                if (item.mp4Url || item.youtubeId) {
+                    html += '<span class="mini-play">▶</span>';
+                }
+                html +=   '</div>';
+                html +=   '<div class="side-info">';
+                html +=     '<h3>' + item.title + '</h3>';
+                html +=     '<div class="side-meta">' + item.sectionLabel + ' • ' + item.time + '</div>';
+                html +=   '</div>';
+                html += '</div>';
+            });
+            html +=   '</div>';
+            html += '</section>';
+
+            html += buildLiveTvHubHtml();
+
+            Object.keys(SECTION_CONFIG).forEach(secKey => {
+                const items = articlesBySection[secKey] || [];
+                if (items.length === 0) return;
+                html += buildSectionBlockHtml(SECTION_CONFIG[secKey].label, items.slice(0, 4));
+            });
+        } else if (activeFilter === 'canlitv') {
+            html += buildLiveTvHubHtml();
+        } else {
+            const items = articlesBySection[activeFilter] || [];
+            html += buildSectionBlockHtml(SECTION_CONFIG[activeFilter].label, items);
+        }
+
+        container.innerHTML = html;
+        if (activeFilter === 'all' || activeFilter === 'canlitv') {
+            initHlsLiveStream();
+        } else {
+            destroyActiveHls();
+        }
+    }
+
+    function buildSectionBlockHtml(sectionTitle, items) {
+        let block = '<section class="portal-section">';
+        block += '<div class="section-heading-bar">';
+        block +=   '<h2><span class="section-accent-dot"></span>' + sectionTitle + '</h2>';
+        block +=   '<span class="section-sub">Son Gelişmeler</span>';
+        block += '</div>';
+        block += '<div class="cards-grid">';
+
+        items.forEach(art => {
+            block += '<article class="portal-card" onclick="openArticleByIndex(' + art.globalIndex + ')">';
+            block +=   '<div class="portal-card-media">';
+            block +=     '<img loading="lazy" decoding="async" src="' + art.image + '" alt="Haber Görseli" onerror="this.src=\'' + art.fallbackImg + '\'">';
+            block +=     '<span class="card-cat-badge">' + art.sectionLabel + '</span>';
+            if (art.mp4Url || art.youtubeId) {
+                block += '<span class="card-video-badge">▶ VİDEO HABER</span>';
+            }
+            block +=   '</div>';
+            block +=   '<div class="portal-card-body">';
+            block +=     '<h3 class="portal-card-title">' + art.title + '</h3>';
+            block +=     '<p class="portal-card-desc">' + art.summary + '</p>';
+            block +=     '<div class="portal-card-foot">';
+            block +=       '<span>Saat ' + art.time + '</span>';
+            block +=       '<span class="read-more-cta">' + ((art.mp4Url || art.youtubeId) ? 'İzle & Oku →' : 'Gazetede Oku →') + '</span>';
+            block +=     '</div>';
+            block +=   '</div>';
+            block += '</article>';
+        });
+
+        block += '</div></section>';
+        return block;
+    }
+
+    document.querySelectorAll('#category-nav button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#category-nav button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.getAttribute('data-cat');
+            renderPortalView();
+        });
+    });
+
+    function openArticleByIndex(idx) {
+        const art = allPortalArticles[idx];
+        if (!art) return;
+
+        const mediaContainer = document.getElementById('paper-modal-media');
+        stopModalVideoBroadcast();
+        if (art.mp4Url || art.youtubeId) {
+            mediaContainer.innerHTML =
+                '<div style="position:relative;background:#090d16;border-bottom:2px solid #2c2823;">' +
+                '<canvas id="news-broadcast-canvas" width="800" height="420" style="width:100%;height:auto;max-height:420px;display:block;background:#090d16;"></canvas>' +
+                '</div>' +
+                '<div style="background:#1b1916;color:#f3efe4;padding:10px 14px;font-family:Inter,sans-serif;font-size:0.78rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px solid #2c2823;">' +
+                '<div style="display:flex;gap:8px;align-items:center;">' +
+                '<button id="modal-vid-play-btn" onclick="toggleModalVideoBroadcast()" style="background:#c8102e;color:#fff;border:none;padding:5px 12px;border-radius:4px;font-size:0.76rem;font-weight:700;cursor:pointer;">⏸ Duraklat</button>' +
+                '<button id="modal-vid-audio-btn" onclick="speakModalArticleAudio()" style="background:#1e293b;color:#fff;border:1px solid #475569;padding:5px 12px;border-radius:4px;font-size:0.76rem;font-weight:600;cursor:pointer;">🔊 Haberi Sesli Dinle</button>' +
+                '</div>' +
+                '<span style="color:#cbd5e1;font-size:0.74rem;">Medya Haber Video Servisi</span>' +
+                '</div>';
+            startModalVideoBroadcast(art);
+        } else {
+            mediaContainer.innerHTML =
+                '<div class="paper-photo-frame">' +
+                '<img src="' + art.image + '" alt="Gazete Fotoğrafı" onerror="this.src=\'' + art.fallbackImg + '\'">' +
+                '</div>';
+        }
+
+        const todayStr = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+        const cleanTitle = cleanSourceAndFiller(art.title);
+        const cleanLead = cleanSourceAndFiller(art.summary);
+        const cleanBody = cleanSourceAndFiller(art.fullText);
+
+        document.getElementById('paper-modal-edition').innerText = todayStr + ' • Özel Gazete Baskısı';
+        document.getElementById('paper-modal-kicker').innerText = art.sectionLabel + ' SERVİSİ • SAAT ' + art.time;
+        document.getElementById('paper-modal-title').innerText = cleanTitle;
+        document.getElementById('paper-modal-lead').innerText = cleanLead;
+        document.getElementById('paper-modal-text').innerText = cleanBody;
+
+        document.getElementById('newspaper-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        if (art.articleUrl && !art.fullLoaded) {
+            fetchFullArticleContent(art.articleUrl).then(fullArticleText => {
+                if (fullArticleText && fullArticleText.length > cleanBody.length) {
+                    art.fullText = fullArticleText;
+                    art.fullLoaded = true;
+                    const modalEl = document.getElementById('newspaper-modal');
+                    const titleEl = document.getElementById('paper-modal-title');
+                    if (modalEl && modalEl.classList.contains('open') && titleEl && titleEl.innerText === cleanTitle) {
+                        document.getElementById('paper-modal-text').innerText = fullArticleText;
+                    }
+                } else {
+                    art.fullLoaded = true;
+                }
+            });
+        }
+    }
+
+    let modalBroadcastTimer = null;
+    let modalBroadcastPaused = false;
+    let currentModalArticle = null;
+
+    function stopModalVideoBroadcast() {
+        if (modalBroadcastTimer) {
+            cancelAnimationFrame(modalBroadcastTimer);
+            modalBroadcastTimer = null;
+        }
+        modalBroadcastPaused = false;
+        stopCurrentAnchorAudio();
+    }
+
+    function toggleModalVideoBroadcast() {
+        modalBroadcastPaused = !modalBroadcastPaused;
+        const btn = document.getElementById('modal-vid-play-btn');
+        if (btn) btn.innerText = modalBroadcastPaused ? '▶ Devam Et' : '⏸ Duraklat';
+    }
+
+    function speakModalArticleAudio() {
+        if (!currentModalArticle) return;
+        studioIsOpen = true;
+        speakNaturalAnchorAudio(currentModalArticle.title + '. ' + currentModalArticle.summary, () => {
+            studioIsOpen = false;
+        });
+    }
+
+    function startModalVideoBroadcast(art) {
+        currentModalArticle = art;
+        const canvas = document.getElementById('news-broadcast-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        const bgImg = new Image();
+        bgImg.crossOrigin = 'anonymous';
+        bgImg.src = art.image;
+        bgImg.onerror = () => { bgImg.src = art.fallbackImg; };
+
+        let startTime = performance.now();
+        let tickerX = canvas.width;
+
+        function renderFrame(now) {
+            if (!document.getElementById('news-broadcast-canvas')) return;
+            if (!modalBroadcastPaused) {
+                const elapsed = (now - startTime) / 1000;
+                const w = canvas.width;
+                const h = canvas.height;
+
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(0, 0, w, h);
+
+                if (bgImg.complete && bgImg.naturalWidth > 0) {
+                    const scale = 1.04 + 0.05 * Math.sin(elapsed * 0.45);
+                    const sw = w * scale;
+                    const sh = h * scale;
+                    const ox = (w - sw) / 2 + Math.cos(elapsed * 0.3) * 12;
+                    const oy = (h - sh) / 2;
+                    ctx.drawImage(bgImg, ox, oy, sw, sh);
+                }
+
+                const grad = ctx.createLinearGradient(0, h * 0.35, 0, h);
+                grad.addColorStop(0, 'rgba(9, 13, 22, 0.15)');
+                grad.addColorStop(1, 'rgba(9, 13, 22, 0.94)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.fillStyle = '#c8102e';
+                ctx.fillRect(22, 20, 128, 30);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 13px Inter, sans-serif';
+                ctx.fillText('● VİDEO HABER', 34, 40);
+
+                const clockStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                ctx.fillStyle = 'rgba(15, 28, 46, 0.85)';
+                ctx.fillRect(w - 115, 20, 93, 30);
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 13px Inter, sans-serif';
+                ctx.fillText(clockStr, w - 100, 40);
+
+                ctx.fillStyle = '#0f1c2e';
+                ctx.fillRect(0, h - 88, w, 54);
+                ctx.fillStyle = '#c8102e';
+                ctx.fillRect(0, h - 88, 12, 54);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 18px Inter, sans-serif';
+                const headlineText = art.title.length > 68 ? art.title.slice(0, 68) + '...' : art.title;
+                ctx.fillText(headlineText, 24, h - 55);
+
+                ctx.fillStyle = '#c8102e';
+                ctx.fillRect(0, h - 34, w, 34);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '600 13px Inter, sans-serif';
+                const scrollMsg = 'MEDYA HABER VİDEO SERVİSİ  •  ' + art.summary + '  •  ';
+                const textW = ctx.measureText(scrollMsg).width;
+                tickerX -= 1.6;
+                if (tickerX < -textW) tickerX = w;
+                ctx.fillText(scrollMsg, tickerX, h - 12);
+            }
+            modalBroadcastTimer = requestAnimationFrame(renderFrame);
+        }
+
+        modalBroadcastTimer = requestAnimationFrame(renderFrame);
+    }
+
+    function closeNewspaperModal() {
+        stopModalVideoBroadcast();
+        studioIsOpen = false;
+        document.getElementById('newspaper-modal').classList.remove('open');
+        document.getElementById('paper-modal-media').innerHTML = '';
+        document.body.style.overflow = 'auto';
+    }
+
+    function handleModalOutsideClick(e) {
+        if (e.target.id === 'newspaper-modal') closeNewspaperModal();
+    }
+
+    // INDEPENDENT LIVE NEWS BULLETIN STUDIO
+    let independentBulletinList = [];
+    let studioIdx = 0;
+    let studioIsOpen = false;
+    let currentAnchorAudio = null;
+
+    function stopCurrentAnchorAudio() {
+        if (currentAnchorAudio) {
+            try {
+                currentAnchorAudio.pause();
+                currentAnchorAudio.src = '';
+            } catch (e) {}
+            currentAnchorAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        const portrait = document.getElementById('anchor-portrait-box');
+        if (portrait) portrait.classList.remove('speaking');
+    }
+
+    async function loadIndependentBulletinItems() {
+        const mainTitles = new Set(allPortalArticles.map(a => a.title.toLowerCase().slice(0, 28)));
+        const fetched = await Promise.all(INDEPENDENT_BULLETIN_FEEDS.map(u => fetchSingleFeed(u)));
+        const rawList = fetched.flat();
+
+        const distinct = [];
+        const seen = new Set();
+        for (const item of rawList) {
+            const key = item.title.trim().toLowerCase().slice(0, 28);
+            if (mainTitles.has(key) || seen.has(key)) continue;
+            seen.add(key);
+
+            const plain = stripHtml(item.description || item.content || item.title);
+            const img = extractImageFromRaw(item, INDEPENDENT_FALLBACK_BULLETIN.map(x => x.image), distinct.length);
+            distinct.push({
+                title: item.title.trim(),
+                summary: plain.slice(0, 175) + (plain.length > 175 ? '...' : ''),
+                image: img
+            });
+            if (distinct.length >= 6) break;
+        }
+
+        independentBulletinList = distinct.length >= 3 ? distinct : INDEPENDENT_FALLBACK_BULLETIN;
+    }
+
+    async function prepareNaturalAnchorSpeech(story, index) {
+        const intro = index === 0
+            ? 'İyi günler sayın seyirciler, Medya Haber canlı ana haber bültenine hoş geldiniz. '
+            : 'Bültenimize özel bir gelişmeyle devam ediyoruz. ';
+
+        if (!editorialApiKey) {
+            return intro + story.title + '. ' + story.summary;
+        }
+
+        try {
+            const prompt = 'Sen Medya Haber TV ana haber spikeri Selin Kaya olarak canlı yayında konuşuyorsun. Dinleyiciye tamamen doğal, sıcak, akıcı ve insan sesi vurgusuna uygun bir dille aşağıdaki haberi 3 kısa cümlede aktar. Sadece okunacak metni yaz: Başlık: ' + story.title + ' Detay: ' + story.summary;
+            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + editorialApiKey, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            const data = await res.json();
+            return data.candidates[0].content.parts[0].text.trim();
+        } catch (e) {
+            return intro + story.title + '. ' + story.summary;
+        }
+    }
+
+    async function generateGeminiNeuralAudioUrl(text) {
+        if (!editorialApiKey) return null;
+        try {
+            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=' + editorialApiKey, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: 'Türkçe ana haber spikeri tonlamasıyla, sıcak ve doğal biçimde oku: ' + text }] }],
+                    generationConfig: {
+                        responseModalities: ['AUDIO'],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: 'Aoede' }
+                            }
+                        }
+                    }
+                })
+            });
+            const data = await res.json();
+            const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+            if (part && part.data) {
+                const mime = part.mimeType || 'audio/wav';
+                return 'data:' + mime + ';base64,' + part.data;
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function splitTextIntoPhrases(text) {
+        const rawSentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+        const chunks = [];
+        for (const s of rawSentences) {
+            const clean = s.trim();
+            if (!clean) continue;
+            if (clean.length <= 170) {
+                chunks.push(clean);
+            } else {
+                const parts = clean.split(/,\s*/);
+                let buf = '';
+                for (const p of parts) {
+                    if ((buf + ', ' + p).length > 170 && buf) {
+                        chunks.push(buf.trim());
+                        buf = p;
+                    } else {
+                        buf = buf ? (buf + ', ' + p) : p;
+                    }
+                }
+                if (buf) chunks.push(buf.trim());
+            }
+        }
+        return chunks;
+    }
+
+    async function speakNaturalAnchorAudio(fullText, onComplete) {
+        stopCurrentAnchorAudio();
+        const portrait = document.getElementById('anchor-portrait-box');
+
+        const neuralDataUrl = await generateGeminiNeuralAudioUrl(fullText);
+        if (!studioIsOpen) return;
+
+        if (neuralDataUrl) {
+            const audio = new Audio(neuralDataUrl);
+            currentAnchorAudio = audio;
+            audio.onplay = () => portrait.classList.add('speaking');
+            audio.onended = () => {
+                portrait.classList.remove('speaking');
+                if (studioIsOpen && onComplete) onComplete();
+            };
+            audio.onerror = () => {
+                portrait.classList.remove('speaking');
+                playCloudNaturalStream(fullText, onComplete);
+            };
+            audio.play().catch(() => playCloudNaturalStream(fullText, onComplete));
+            return;
+        }
+
+        playCloudNaturalStream(fullText, onComplete);
+    }
+
+    function playCloudNaturalStream(fullText, onComplete) {
+        const portrait = document.getElementById('anchor-portrait-box');
+        const phrases = splitTextIntoPhrases(fullText);
+        let idx = 0;
+
+        function playNextPhrase() {
+            if (!studioIsOpen) {
+                portrait.classList.remove('speaking');
+                return;
+            }
+            if (idx >= phrases.length) {
+                portrait.classList.remove('speaking');
+                if (onComplete) onComplete();
+                return;
+            }
+
+            const phrase = phrases[idx];
+            const ttsUrl = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=tr&q=' + encodeURIComponent(phrase);
+            const audio = new Audio(ttsUrl);
+            currentAnchorAudio = audio;
+
+            audio.onplay = () => portrait.classList.add('speaking');
+            audio.onended = () => {
+                idx++;
+                setTimeout(playNextPhrase, 180);
+            };
+            audio.onerror = () => {
+                fallbackDeviceVoice(phrases.slice(idx).join(' '), onComplete);
+            };
+
+            audio.play().catch(() => {
+                fallbackDeviceVoice(phrases.slice(idx).join(' '), onComplete);
+            });
+        }
+
+        playNextPhrase();
+    }
+
+    function fallbackDeviceVoice(remainingText, onComplete) {
+        if (!('speechSynthesis' in window) || !studioIsOpen) return;
+        const portrait = document.getElementById('anchor-portrait-box');
+        const utter = new SpeechSynthesisUtterance(remainingText);
+        utter.lang = 'tr-TR';
+        utter.rate = 0.96;
+        utter.pitch = 1.03;
+        utter.onstart = () => portrait.classList.add('speaking');
+        utter.onend = () => {
+            portrait.classList.remove('speaking');
+            if (studioIsOpen && onComplete) onComplete();
+        };
+        window.speechSynthesis.speak(utter);
+    }
+
+    async function openLiveStudio() {
+        studioIsOpen = true;
+        studioIdx = 0;
+        document.getElementById('tv-studio-wrapper').classList.add('active');
+        document.getElementById('studio-teleprompter').innerText = 'Canlı yayın bülteni hazırlanıyor...';
+
+        if (independentBulletinList.length === 0) {
+            await loadIndependentBulletinItems();
+        }
+        playCurrentStudioStory();
+    }
+
+    async function playCurrentStudioStory() {
+        if (!studioIsOpen || independentBulletinList.length === 0) return;
+        stopCurrentAnchorAudio();
+
+        const total = independentBulletinList.length;
+        if (studioIdx >= total) studioIdx = 0;
+        if (studioIdx < 0) studioIdx = total - 1;
+
+        const story = independentBulletinList[studioIdx];
+        document.getElementById('studio-step-badge').innerText = 'ÖZEL BÜLTEN • HABER ' + (studioIdx + 1) + ' / ' + total;
+        document.getElementById('studio-headline').innerText = story.title;
+        document.getElementById('studio-lower-title').innerText = story.title;
+        document.getElementById('studio-broll-img').src = story.image;
+        document.getElementById('studio-teleprompter').innerText = 'Spiker metni akışa alınıyor...';
+
+        const spokenScript = await prepareNaturalAnchorSpeech(story, studioIdx);
+        if (!studioIsOpen) return;
+
+        document.getElementById('studio-teleprompter').innerText = spokenScript;
+
+        speakNaturalAnchorAudio(spokenScript, () => {
+            if (studioIsOpen) {
+                studioIdx++;
+                playCurrentStudioStory();
+            }
+        });
+    }
+
+    function nextStudioStory() {
+        studioIdx++;
+        playCurrentStudioStory();
+    }
+
+    function prevStudioStory() {
+        studioIdx--;
+        playCurrentStudioStory();
+    }
+
+    function replayStudioStory() {
+        playCurrentStudioStory();
+    }
+
+    function closeLiveStudio() {
+        studioIsOpen = false;
+        stopCurrentAnchorAudio();
+        document.getElementById('tv-studio-wrapper').classList.remove('active');
+    }
+
+    // Boot
+    loadFinance();
+    loadWeather();
+    initPortal();
+    setInterval(() => {
+        loadFinance();
+        initPortal();
+    }, 180000);
+</script>
+
+</body>
+</html>
